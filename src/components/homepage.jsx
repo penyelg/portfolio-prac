@@ -5,6 +5,7 @@ import pic1 from '../assets/nyel.jpg'
 
 export default function HomePage() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState("#home");
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -17,6 +18,12 @@ export default function HomePage() {
   };
 
   const handleNavClick = (event, selector) => {
+    const target = selector || event.currentTarget.getAttribute("href");
+
+    if (target) {
+      setActiveLink(target);
+    }
+
     if (selector) {
       const section = document.querySelector(selector);
       if (section) {
@@ -57,21 +64,46 @@ export default function HomePage() {
         >
           <a
             href="#home"
-            className="active"
+            className={activeLink === "#home" ? "active" : ""}
             onClick={(event) => handleNavClick(event, "#home")}
           >
             Home
           </a>
           <a
             href="#services"
+            className={activeLink === "#services" ? "active" : ""}
             onClick={(event) => handleNavClick(event, "#services")}
           >
             Services
           </a>
-          <a href="#" onClick={isOpen ? closeMenu : undefined}>Skills</a>
-          <a href="#" onClick={isOpen ? closeMenu : undefined}>Education</a>
-          <a href="#" onClick={isOpen ? closeMenu : undefined}>Experience</a>
-          <a href="#" onClick={isOpen ? closeMenu : undefined}>Contact</a>
+          <a
+            href="#skills"
+            className={activeLink === "#skills" ? "active" : ""}
+            onClick={(event) => handleNavClick(event, "#skills")}
+          >
+            Skills
+          </a>
+          <a
+            href="#education"
+            className={activeLink === "#education" ? "active" : ""}
+            onClick={(event) => handleNavClick(event, "#education")}
+          >
+            Education
+          </a>
+          <a
+            href="#experience"
+            className={activeLink === "#experience" ? "active" : ""}
+            onClick={(event) => handleNavClick(event, "#experience")}
+          >
+            Experience
+          </a>
+          <a
+            href="#contact"
+            className={activeLink === "#contact" ? "active" : ""}
+            onClick={(event) => handleNavClick(event, "#contact")}
+          >
+            Contact
+          </a>
         </nav>
       </header>
 
